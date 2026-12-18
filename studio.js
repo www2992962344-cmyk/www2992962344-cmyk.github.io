@@ -14,9 +14,11 @@
   };
   const link = el => '#read/'+el.id;
   const type = w => w.film ? 'AI 短剧' : 'AI 小说';
-  const card = w => '<a class="card" href="'+link(w)+'" aria-label="打开'+type(w)+'《'+w.title+'》">'+image(w.art)+
+  const samples = new Set(['rewind','alley','stage','sunny']);
+  const sampleURL = w => 'read/'+w.id+'.html';
+  const card = w => '<a class="card" href="'+(samples.has(w.id)?sampleURL(w):link(w))+'" aria-label="'+(samples.has(w.id)?'试读':'打开')+type(w)+'《'+w.title+'》">'+image(w.art)+
     '<span class="badge">'+icon(w.film?'movie':'book')+type(w)+'</span>'+
-    '<span class="caption"><span><strong>'+(w.short||w.title)+'</strong><small>'+w.genre+'<b></b>'+w.stage+'</small></span>'+plus+'</span></a>';
+    '<span class="caption"><span><strong>'+(w.short||w.title)+'</strong><small>'+w.genre+'<b></b>'+(samples.has(w.id)?'短篇试读':w.stage)+'</small></span>'+plus+'</span></a>';
   const row = e => '<a class="log" href="'+link(e)+'"><time datetime="'+e.date.replaceAll('.','-')+'">'+e.date+'</time><span class="tag">'+e.tag+'</span><strong>'+e.title+'</strong>'+plus+'</a>';
   $('#items').innerHTML = works.map(card).join('');
   $('#logs').innerHTML = entries.map(row).join('');
@@ -75,7 +77,7 @@
   document.addEventListener('keydown',e=>{
     if (e.key==='Escape' && nav.classList.contains('open')) {showMenu(false);menu.focus()}
   });
-  const navigation = $$('nav a');
+  const navigation = $$('nav a[href^="#"]');
   const sections = navigation.map(a=>$(a.hash));
   let last = -1;
   function updateNav(){
@@ -105,6 +107,7 @@
     $('#page').innerHTML =
       (work?image(item.art):'')+'<article class="copy"><p class="meta">'+meta.join('　·　')+'</p>'+
       '<h2 id="readerTitle">'+item.title+'</h2><p class="lead">'+item.intro+'</p>'+
+      (samples.has(item.id)?'<a class="pill primary sample-link" href="'+sampleURL(item)+'">'+icon('book')+'阅读短篇节选</a>':'')+
       item.sections.map(([heading,p])=>'<h3>'+heading+'</h3><p>'+p+'</p>').join('')+
       (refs?'<aside><span>接着读</span>'+refs+'</aside>':'')+'</article>';
     document.title = item.title+' · 露闪AI工作室';

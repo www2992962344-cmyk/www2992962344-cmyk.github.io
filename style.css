@@ -232,3 +232,6 @@ dialog[open]{animation:rise .24s ease-out}
  *,*:before,*:after{animation:none!important;transition:none!important}
  #sky{display:none}
 }
+
+.sample-link{margin-top:21px;font-size:1rem;line-height:1.4}
+@media (min-width:701px) and (max-width:990px){nav{gap:clamp(16px,2.6vw,27px);left:54%}}
