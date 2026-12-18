@@ -21,6 +21,17 @@
 <script defer src="studio.js?v=3"></script>
 <script defer src="read/reading.js?v=3"></script>
 <script defer src="music.js?v=1"></script>
+<style>
+#english{scroll-margin-top:5rem}
+.englishNote>h2{margin:1rem 0 clamp(1.5rem,4vw,2.7rem)}
+.englishNoteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem)}
+.englishNoteGrid>div{padding:clamp(1.15rem,3vw,2rem);background:#10131a;border:1px solid #ffffff1a;border-radius:20px;overflow-wrap:break-word}
+.englishNoteGrid h3{margin:0 0 1rem;font-size:clamp(1.05rem,2vw,1.35rem);color:#f3f5f8}
+.englishNoteGrid p{margin:0 0 .85rem;color:#c9cdd5;line-height:1.75}
+.englishNoteGrid p:last-child{margin-bottom:0}
+.englishNoteLink{display:inline-block;margin-top:1rem;color:var(--accent)}
+@media(max-width:700px){.englishNoteGrid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -85,7 +96,28 @@
 <section id="journal-list" class="wrap segment lined" aria-labelledby="log-title">
  <div class="sectionTop"><h2 id="log-title">创作日志</h2><span class="year">2026</span></div>
  <div id="logs"></div>
+ <a class="englishNoteLink" href="#english">双语随笔：现在，我想好好学英语 <span aria-hidden="true">↓</span></a>
  <div class="moreWrap"><button class="more" id="allLogs" aria-controls="logs" aria-expanded="false">更早的日志</button></div>
+</section>
+<section id="english" class="wrap segment lined englishNote" aria-labelledby="english-title">
+ <p class="eyebrow" lang="en">A PERSONAL NOTE</p>
+ <h2 id="english-title">现在，我想好好学英语</h2>
+ <div class="englishNoteGrid">
+  <div>
+   <h3 lang="en">Why English Matters to Me Now</h3>
+   <div lang="en">
+    <p>When I was in school, I didn’t take English seriously. I wish I had. Now, learning English matters to me more than anything else.</p>
+    <p>Sometimes I feel like I missed the best time to learn. But I still want to be able to read a book in English, have a conversation without going over every sentence in my head first, and one day tell one of my own stories in English.</p>
+    <p>I can’t go back to school and start over. But I can start where I am.</p>
+   </div>
+  </div>
+  <div lang="zh-CN">
+   <h3>为什么现在这么想学英语</h3>
+   <p>上学的时候，我没好好学英语。现在想起来，确实有点可惜。可到了今天，学英语反而成了我最看重的事。</p>
+   <p>有时候我觉得，自己错过了最好学的时候。可我还是想读懂一本英文书，想跟别人聊天的时候不用每句话都先在脑子里过一遍，也想有一天，能用英语讲一个自己写的故事。</p>
+   <p>回不到上学的时候了。那就从现在开始。</p>
+  </div>
+ </div>
 </section>
 <section id="about" class="segment" aria-labelledby="about-title">
  <div class="wrap aboutInner">
