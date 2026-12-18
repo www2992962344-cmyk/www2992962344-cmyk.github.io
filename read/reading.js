@@ -1,4 +1,4 @@
-(() => {
+window.mountReading = function (listen) {
   const passage = document.getElementById('passage');
   const size = document.getElementById('size');
   const progress = document.getElementById('progress');
@@ -26,7 +26,7 @@
     }
     try {localStorage.setItem('lushan-text',large?'large':'normal')} catch {}
   });
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
-  window.addEventListener('pageshow',update);
-})();
+  listen(window, 'scroll',update,{passive:true});
+  listen(window, 'resize',update);
+  listen(window, 'pageshow',update);
+};

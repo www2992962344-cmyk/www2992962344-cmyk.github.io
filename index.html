@@ -15,10 +15,15 @@
 <link rel="preload" href="assets/space.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23000' rx='10'/%3E%3Cpath fill='white' d='M18 4C16 17 15 18 3 21Q16 23 18 37Q20 23 34 21Q20 18 18 4M31 2Q30 9 24 10Q30 11 31 17Q32 11 38 10Q32 9 31 2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="read/reading.css" id="reading-theme" media="not all">
+<link rel="stylesheet" href="music.css?v=1">
 <script defer src="archive.js"></script>
-<script defer src="studio.js?v=2"></script>
+<script defer src="studio.js?v=3"></script>
+<script defer src="read/reading.js?v=3"></script>
+<script defer src="music.js?v=1"></script>
 </head>
 <body>
+<div id="site">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
 <symbol id="mark" viewBox="0 0 44 44">
  <path fill="currentColor" d="M20 2C18.2 15 16 17.8 1 21c14.7 2.5 17.3 5 19 20 2.7-14.9 4.3-17.1 19-20C24.5 18.4 22.5 16.8 20 2Z"/>
@@ -99,5 +104,6 @@
  <button class="close" aria-label="关闭阅读"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
  <div id="page"></div>
 </dialog>
+</div>
 </body>
 </html>

@@ -1,0 +1,76 @@
+.music-toggle, .music-heading, .music-actions, .music-bottom {display:flex;align-items:center}
+.music-toggle {
+  min-width:42px;min-height:44px;justify-content:center;gap:7px;
+  white-space:nowrap;font-size:.92rem;font-weight:500;color:#e5e7ed;
+}
+.music-toggle svg {width:20px;height:20px}
+.music-toggle:hover,.music-toggle.loaded {color:#9acdff}
+.music-toggle[aria-expanded="true"] {color:#fff}
+.music-toggle[aria-expanded="true"] svg {filter:drop-shadow(0 0 6px #6bb7ff)}
+#header .music-toggle {margin-left:auto;margin-right:clamp(14px,2vw,32px)}
+#header .git {margin-left:0}
+#music-panel {
+  position:fixed;z-index:25;top:calc(var(--head) + 9px);
+  right:max(14px,calc((100% - var(--wide)) / 2));
+  width:min(390px,100% - 24px);
+  max-height:calc(100vh - var(--head) - 22px);
+  max-height:calc(100dvh - var(--head) - 22px);
+  overflow:auto;overscroll-behavior:contain;
+  padding:4px 12px 2px;background:linear-gradient(132deg,#192434f5,#11151bfa 65%);
+  border:1px solid #ddebff2d;box-shadow:0 15px 56px #000a,inset 0 1px #ffffff05;
+  border-radius:22px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)
+}
+#music-panel[inert] {visibility:hidden;pointer-events:none}
+.music-heading,.music-bottom {justify-content:space-between;gap:4px;padding-left:5px}
+.music-heading {min-height:46px;letter-spacing:.015em;font-size:.94rem}
+.music-heading strong {font-weight:600}
+.music-heading span {font-size:.85rem;color:#c0cbd9}
+.music-actions {margin-right:-5px}
+.music-actions button {display:grid;place-items:center;width:42px;height:42px;color:#d7e0ec;border-radius:50%}
+.music-actions button:hover {color:#fff;background:#ffffff12}
+.music-actions svg {width:19px;height:19px}
+.music-embed {height:175px;position:relative;border-radius:12px;background:#23262d}
+.music-embed:empty {display:none}
+.music-embed iframe {display:block;width:100%;height:175px;border:0;border-radius:12px}
+.music-bottom {font-size:.79rem;color:#bfc6d0;padding-right:5px;flex-wrap:wrap}
+.music-bottom a {min-height:44px;color:#9acaff;gap:4px}
+.music-bottom a:hover {text-decoration:underline}
+@media (min-width:701px) and (max-width:1100px) {
+  #header nav {position:static;transform:none;margin-inline:auto;gap:clamp(16px,2.7vw,30px)}
+  #header .music-toggle {margin-left:0;margin-right:12px}
+  #header .git {width:36px;justify-content:center}
+  #header .git span {display:none}
+}
+@media (min-width:701px) and (max-width:845px){
+  #header .music-toggle span {display:none}
+  #header .music-toggle {margin-right:4px}
+}
+@media (max-width:700px) {
+  #music-panel {right:12px}
+  #header .music-toggle {margin-right:8px}
+  .tools {gap:13px}
+}
+@media (max-width:480px) {
+  .tools .music-toggle span {display:none}
+  .tools {gap:9px}
+}
+@media (max-width:375px){
+  #header .music-toggle span {display:none}
+  #header .music-toggle {margin-right:3px}
+  .tools {gap:5px;font-size:.84rem}
+  .brand {font-size:.96rem;gap:4px;white-space:nowrap}
+  .brand svg {width:23px}
+  .music-bottom {font-size:.75rem;padding-inline:1px}
+}
+@media (max-width:340px){
+  .bar {width:95%}
+  .tools {gap:2px}
+  #header .menu {margin-right:0}
+  #music-panel {width:calc(100% - 12px);padding-inline:7px;right:6px}
+}
+@media print {#music-panel,.music-toggle{display:none}}
+@media (max-width:375px) {
+  .shelf .tools {gap:8px}
+  .shelf .tools a {white-space:nowrap}
+  .shelf .music-toggle {min-width:34px}
+}

@@ -1,4 +1,4 @@
-(() => {
+window.mountStudio = function (listen) {
   'use strict';
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
@@ -73,8 +73,8 @@
     menu.setAttribute('aria-label',open?'收起导航':'展开导航');
   }
   menu.onclick = () => showMenu(!nav.classList.contains('open'));
-  document.addEventListener('click', e => {if (!menu.contains(e.target)) showMenu(false)});
-  document.addEventListener('keydown',e=>{
+  listen(document, 'click', e => {if (!menu.contains(e.target)) showMenu(false)});
+  listen(document, 'keydown',e=>{
     if (e.key==='Escape' && nav.classList.contains('open')) {showMenu(false);menu.focus()}
   });
   const navigation = $$('nav a[href^="#"]');
@@ -89,8 +89,8 @@
       if(i===current) el.setAttribute('aria-current','location'); else el.removeAttribute('aria-current');
     });
   }
-  window.addEventListener('scroll',updateNav,{passive:true});
-  window.addEventListener('resize',()=>{ updateNav(); if(innerWidth>700)showMenu(false) });
+  listen(window, 'scroll',updateNav,{passive:true});
+  listen(window, 'resize',()=>{ updateNav(); if(innerWidth>700)showMenu(false) });
   updateNav();
 
   // 每一篇试读和手记都有独立的链接，关闭后回到原来的位置。
@@ -124,7 +124,7 @@
     opener=null;
     updateNav();
   }
-  document.addEventListener('click',e=>{
+  listen(document, 'click',e=>{
     const a = e.target.closest('a[href^="#read/"]');
     if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
@@ -148,7 +148,7 @@
     const box=reader.getBoundingClientRect();
     if(e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dismiss();
   };
-  window.addEventListener('hashchange',route);
+  listen(window, 'hashchange',route);
   route();
 
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -161,4 +161,4 @@
       $('#sky').append(star);
     }
   }
-})();
+};
